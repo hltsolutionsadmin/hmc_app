@@ -156,7 +156,6 @@ class _LoginScreenState extends State<LoginScreen> {
           body: SingleChildScrollView(
             child: Column(
               children: [
-                // 🌿 Top Header Image
                 Stack(
                   children: [
                     Container(
@@ -180,7 +179,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
 
-                // 🌱 Curved Section
                 Container(
                   transform: Matrix4.translationValues(0, -40, 0),
                   padding:
@@ -202,7 +200,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // 🪴 Welcome Text
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -228,7 +225,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 32),
 
-                      // 📱 Mobile Field
                       TextField(
                         controller: mobileNumberController,
                         keyboardType: TextInputType.phone,
@@ -252,7 +248,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // 🔢 OTP Field
                       if (showOtpFields)
                         Column(
                           children: [
@@ -298,7 +293,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
                         ),
 
-                      // 🌿 Send OTP Button
                       if (!showOtpFields)
                         BlocBuilder<TriggerOtpCubit, TriggerOtpState>(
                           builder: (context, state) {
@@ -324,7 +318,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       const SizedBox(height: 25),
 
-                      // 👣 Bottom
                       TextButton(
                         onPressed: () {},
                         child: Text(
