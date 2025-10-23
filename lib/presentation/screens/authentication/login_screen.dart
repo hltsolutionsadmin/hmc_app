@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:himanesh_medical_center/core/constants/colors.dart';
 import 'package:himanesh_medical_center/core/constants/img_const.dart';
 import 'package:pinput/pinput.dart';
-
 import '../../../components/custom_button.dart';
 import '../../../core/constants/custom_snackbar.dart';
 import '../../../core/injection.dart';
@@ -167,15 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: 16,
-                      top: 40,
-                      child: IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_ios_new,
-                            color: Colors.white),
-                      ),
-                    ),
+                    
                   ],
                 ),
 

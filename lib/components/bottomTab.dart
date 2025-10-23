@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-
+import 'package:himanesh_medical_center/presentation/screens/catagories/test_catagories_screen.dart';
 import '../core/constants/colors.dart';
 
 class BottomTab extends StatefulWidget {
@@ -26,14 +26,14 @@ class _BottomTabState extends State<BottomTab> {
     _pageController = PageController();
 
     _allTabs = [
-      // _TabItem(
-      //   page: HomeScreen(
-      //     businessId: widget.businessId ?? 0, // ✅ now allowed
-      //   ),
-      //   icon: Icons.home_rounded,
-      //   label: 'Home',
-      //   enabled: true,
-      // ),
+      _TabItem(
+        page: TestCategoriesScreen(
+            // businessId: widget.businessId ?? 0, // ✅ now allowed
+            ),
+        icon: Icons.home_rounded,
+        label: 'Home',
+        enabled: true,
+      ),
       _TabItem(
         page: const Center(child: Text('Network Page is Under Development')),
         icon: Icons.people_alt_rounded,
