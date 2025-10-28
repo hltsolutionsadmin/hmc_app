@@ -59,7 +59,7 @@ class DioClient {
           if (refreshToken != null) {
             try {
               final refreshResponse = await dio.post(
-                '${baseUrl}usermgmt/auth/refreshToken',
+                '${baseUrl}api/usermanagement/auth/refreshToken',
                 data: {'refreshToken': refreshToken},
               );
 

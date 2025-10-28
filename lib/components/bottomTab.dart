@@ -1,169 +1,123 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:himanesh_medical_center/presentation/screens/catagories/test_catagories_screen.dart';
-import '../core/constants/colors.dart';
+import 'package:himanesh_medical_center/presentation/screens/catagories/dashboard_screen.dart';
+import 'package:himanesh_medical_center/presentation/screens/reports/reports_screen.dart';
+import 'package:himanesh_medical_center/presentation/screens/tests/test_bookings_screen.dart';
 
 class BottomTab extends StatefulWidget {
-  final int? businessId;
-  const BottomTab({super.key, this.businessId});
+  const BottomTab({super.key});
 
   @override
-  _BottomTabState createState() => _BottomTabState();
+  State<BottomTab> createState() => _BottomTabState();
 }
 
 class _BottomTabState extends State<BottomTab> {
-  late PageController _pageController;
-  int _currentPage = 0;
+  int _selectedIndex = 0;
 
-  late List<_TabItem> _allTabs; // <-- declare here
-
-  List<_TabItem> get _enabledTabs =>
-      _allTabs.where((tab) => tab.enabled).toList();
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-
-    _allTabs = [
-      _TabItem(
-        page: TestCategoriesScreen(
-            // businessId: widget.businessId ?? 0, // ✅ now allowed
-            ),
-        icon: Icons.home_rounded,
-        label: 'Home',
-        enabled: true,
-      ),
-      _TabItem(
-        page: const Center(child: Text('Network Page is Under Development')),
-        icon: Icons.people_alt_rounded,
-        label: 'Network',
-        enabled: false,
-      ),
-      // _TabItem(
-      //   page: const InternshipListScreen(),
-      //   icon: Icons.work_outline_rounded,
-      //   label: 'Internships',
-      //   enabled: true,
-      // ),
-      _TabItem(
-        page: const Center(
-            child: Text('Notifications Page is Under Development')),
-        icon: Icons.notifications_active_rounded,
-        label: 'Alerts',
-        enabled: false,
-      ),
-      // _TabItem(
-      //   page: const ProfileScreen(),
-      //   icon: Icons.person_rounded,
-      //   label: 'Profile',
-      //   enabled: true,
-      // ),
-    ];
-    
-  }
+  final List<Widget> _screens = const [
+    Dashboard(),
+    BookingTestsScreen(),
+    ReportsScreen(),
+    ProfileScreen(),
+  ];
 
   void _onItemTapped(int index) {
-    _pageController.jumpToPage(index);
+    setState(() {
+      _selectedIndex = index;
+    });
   }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
 
   @override
   Widget build(BuildContext context) {
-    final visibleTabs = _enabledTabs;
-
     return Scaffold(
-      extendBody: true,
-      body: PageView(
-        controller: _pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        onPageChanged: (index) {
-          setState(() => _currentPage = index);
-        },
-        children: visibleTabs.map((e) => e.page).toList(),
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 16.0, left: 16, right: 16),
-        child: Container(
-          height: 70,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30),
-            color: const Color.fromARGB(255, 194, 218, 230).withOpacity(0.8),
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: Container(
+        height: 100,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(
+            top: BorderSide(color: Colors.grey.shade300, width: 0.8),
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(30),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: List.generate(visibleTabs.length, (index) {
-                  final isSelected = _currentPage == index;
-                  final tab = visibleTabs[index];
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _buildTabItem(
+              index: 0,
+              icon: Icons.home_outlined,
+              activeIcon: Icons.home,
+              label: 'Home',
+            ),
+            _buildTabItem(
+              index: 1,
+              icon: Icons.biotech_outlined,
+              activeIcon: Icons.biotech_rounded,
+              label: 'Booking Tests',
+            ),
+            _buildTabItem(
+              index: 2,
+              icon: Icons.receipt_long_outlined,
+              activeIcon: Icons.receipt_long,
+              label: 'Reports',
+            ),
+            _buildTabItem(
+              index: 3,
+              icon: Icons.person_outline,
+              activeIcon: Icons.person,
+              label: 'Profile',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-                  return GestureDetector(
-                    onTap: () => _onItemTapped(index),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 10),
-                      decoration: isSelected
-                          ? BoxDecoration(
-                              color: AppColor.PrimaryColor.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(20),
-                            )
-                          : null,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            tab.icon,
-                            size: isSelected ? 28 : 24,
-                            color: isSelected
-                                ? AppColor.PrimaryColor
-                                : Colors.grey.shade600,
-                          ),
-                          if (isSelected)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 4),
-                              child: Text(
-                                tab.label,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColor.PrimaryColor,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-              ),
+  Widget _buildTabItem({
+    required int index,
+    required IconData icon,
+    required IconData activeIcon,
+    required String label,
+  }) {
+    final bool isSelected = _selectedIndex == index;
+    return GestureDetector(
+      onTap: () => _onItemTapped(index),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            isSelected ? activeIcon : icon,
+            color: isSelected ? const Color(0xFF007AFF) : Colors.grey,
+            size: 26,
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+              color: isSelected ? const Color(0xFF007AFF) : Colors.grey,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      backgroundColor: Color(0xFFF8F9FA),
+      body: Center(
+        child: Text(
+          '👤 Profile Screen',
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
       ),
     );
   }
 }
 
-class _TabItem {
-  final Widget page;
-  final IconData icon;
-  final String label;
-  final bool enabled;
 
-  _TabItem({
-    required this.page,
-    required this.icon,
-    required this.label,
-    required this.enabled,
-  });
-}

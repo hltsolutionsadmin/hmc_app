@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:himanesh_medical_center/components/custom_button.dart';
+import 'package:himanesh_medical_center/components/custom_topbar.dart';
 import 'package:himanesh_medical_center/presentation/screens/booking/widgets/address_details_widget.dart';
 import 'package:himanesh_medical_center/presentation/screens/booking/widgets/service_type_widget.dart';
 import 'package:himanesh_medical_center/presentation/screens/booking/widgets/time_slot_widget.dart';
-
+import 'package:himanesh_medical_center/presentation/screens/payment/payment_screen.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
@@ -47,22 +49,13 @@ class _BookingScreenState extends State<BookingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xfff9f9fb),
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        title: Text(
-          "Book Appointment",
-          style: GoogleFonts.poppins(
-            color: Colors.black87,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
+      appBar: CustomAppBar(title: "Book Appointment"),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // ---------- SERVICE TYPE ----------
             Text(
               "Choose Service Type",
               style: GoogleFonts.poppins(
@@ -77,21 +70,30 @@ class _BookingScreenState extends State<BookingScreen> {
                 data: serviceTypes[index],
                 isSelected: selectedService == index,
                 onTap: () {
-                  setState(() => selectedService = index);
+                  setState(() {
+                    selectedService = index;
+                  });
                 },
               ),
             ),
+
             const SizedBox(height: 24),
-            Text(
-              "Address Details",
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
+
+            // ---------- CONDITIONAL ADDRESS DETAILS ----------
+            if (selectedService == 0) ...[
+              Text(
+                "Address Details",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            const AddressDetailsWidget(),
-            const SizedBox(height: 24),
+              const SizedBox(height: 12),
+              const AddressDetailsWidget(),
+              const SizedBox(height: 24),
+            ],
+
+            // ---------- TIME SLOT ----------
             Text(
               "Select Time Slot",
               style: GoogleFonts.poppins(
@@ -107,6 +109,18 @@ class _BookingScreenState extends State<BookingScreen> {
               onDayChange: (day) => setState(() => selectedDay = day),
               onTimeSelect: (index) => setState(() => selectedTimeSlot = index),
             ),
+            const SizedBox(height: 24),
+            CustomButton(
+                buttonText: "Book Appointment",
+                onPressed: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PaymentScreen(
+                                totalAmount: 2000,
+                              )));
+                }),
+            const SizedBox(height: 24),
           ],
         ),
       ),
