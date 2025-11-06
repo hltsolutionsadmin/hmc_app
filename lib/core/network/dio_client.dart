@@ -51,7 +51,7 @@ class DioClient {
         final prefs = await SharedPreferences.getInstance();
 
         final isRefreshingToken =
-            error.requestOptions.path.contains('auth/refreshToken');
+            error.requestOptions.path.contains('api/usermanagement/auth/refreshToken');
 
         if ((statusCode == 401 || statusCode == 403) && !isRefreshingToken) {
           final refreshToken = prefs.getString('REFRESH_TOKEN');
@@ -59,7 +59,7 @@ class DioClient {
           if (refreshToken != null) {
             try {
               final refreshResponse = await dio.post(
-                '${baseUrl}auth/refreshToken',
+                '${baseUrl}api/usermanagement/auth/refreshToken',
                 data: {'refreshToken': refreshToken},
               );
 

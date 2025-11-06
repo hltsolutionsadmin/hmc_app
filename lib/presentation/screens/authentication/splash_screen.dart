@@ -63,7 +63,7 @@ class _SplashScreenState extends State<SplashScreen>
           final skillrat = state.currentCustomerModel.skillrat ?? false;
           final businessId = state.currentCustomerModel.b2BUnit?.id ?? 0;
           if (skillrat && token.isNotEmpty) {
-            _navigateTo(BottomTab(businessId: businessId));
+            _navigateTo(BottomTab());
           } else {
             _navigateTo(const BottomTab());
           }

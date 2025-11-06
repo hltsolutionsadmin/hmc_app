@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:himanesh_medical_center/core/constants/colors.dart';
 import 'package:himanesh_medical_center/core/constants/img_const.dart';
 import 'package:pinput/pinput.dart';
-
 import '../../../components/custom_button.dart';
 import '../../../core/constants/custom_snackbar.dart';
 import '../../../core/injection.dart';
@@ -156,7 +155,6 @@ class _LoginScreenState extends State<LoginScreen> {
           body: SingleChildScrollView(
             child: Column(
               children: [
-                // 🌿 Top Header Image
                 Stack(
                   children: [
                     Container(
@@ -168,19 +166,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: 16,
-                      top: 40,
-                      child: IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_ios_new,
-                            color: Colors.white),
-                      ),
-                    ),
+                    
                   ],
                 ),
 
-                // 🌱 Curved Section
                 Container(
                   transform: Matrix4.translationValues(0, -40, 0),
                   padding:
@@ -202,7 +191,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // 🪴 Welcome Text
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -228,7 +216,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 32),
 
-                      // 📱 Mobile Field
                       TextField(
                         controller: mobileNumberController,
                         keyboardType: TextInputType.phone,
@@ -252,7 +239,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // 🔢 OTP Field
                       if (showOtpFields)
                         Column(
                           children: [
@@ -298,7 +284,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
                         ),
 
-                      // 🌿 Send OTP Button
                       if (!showOtpFields)
                         BlocBuilder<TriggerOtpCubit, TriggerOtpState>(
                           builder: (context, state) {
@@ -324,7 +309,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       const SizedBox(height: 25),
 
-                      // 👣 Bottom
                       TextButton(
                         onPressed: () {},
                         child: Text(
