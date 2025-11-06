@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:himanesh_medical_center/components/custom_button.dart';
+import 'package:himanesh_medical_center/components/custom_topbar.dart';
 import 'package:himanesh_medical_center/presentation/screens/payment/booking_confirmed_screen.dart.dart';
 import 'package:line_icons/line_icons.dart';
 
@@ -17,17 +19,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 1,
-        title: const Text(
-          "Payment",
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-        centerTitle: true,
+      appBar: CustomAppBar(
+        title: "Payment",
+        isBack: true,
       ),
       body: Column(
         children: [
@@ -91,51 +85,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ),
 
           // Pay Button
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(20),
-                topRight: Radius.circular(20),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, -2),
-                ),
-              ],
-            ),
-            child: SizedBox(
-              width: double.infinity,
-              height: 55,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>  BookingConfirmedScreen(amountPaid: 2000,bookingId: 'HLC2911',dateTime: DateTime.now(),)),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF007BFF),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  elevation: 4,
-                ),
-                child: const Text(
-                  "Pay Now",
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+          CustomButton(
+            buttonText: "Pay ₹${widget.totalAmount}",
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BookingConfirmedScreen(
+                    amountPaid: widget.totalAmount,
+                    bookingId: "HM${DateTime.now().millisecondsSinceEpoch}",
+                    dateTime: DateTime.now(),
                   ),
                 ),
-              ),
-            ),
-          )
+              );
+            },
+             
+          ),
+            
+          SizedBox(height: MediaQuery.of(context).padding.bottom + 16),
         ],
       ),
     );

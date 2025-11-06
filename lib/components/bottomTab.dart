@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:himanesh_medical_center/presentation/screens/catagories/dashboard_screen.dart';
 import 'package:himanesh_medical_center/presentation/screens/profile/profile_screen.dart';
 import 'package:himanesh_medical_center/presentation/screens/reports/reports_screen.dart';
-import 'package:himanesh_medical_center/presentation/screens/tests/test_bookings_screen.dart';
 
 class BottomTab extends StatefulWidget {
   const BottomTab({super.key});
@@ -16,7 +15,7 @@ class _BottomTabState extends State<BottomTab> {
 
   final List<Widget> _screens = const [
     Dashboard(),
-    BookingTestsScreen(),
+    // BookingTestsScreen(),
     ReportsScreen(),
     ProfileScreen(),
   ];
@@ -48,20 +47,20 @@ class _BottomTabState extends State<BottomTab> {
               activeIcon: Icons.home,
               label: 'Home',
             ),
+            // _buildTabItem(
+            //   index: 1,
+            //   icon: Icons.biotech_outlined,
+            //   activeIcon: Icons.biotech_rounded,
+            //   label: 'Booking Tests',
+            // ),
             _buildTabItem(
               index: 1,
-              icon: Icons.biotech_outlined,
-              activeIcon: Icons.biotech_rounded,
-              label: 'Booking Tests',
-            ),
-            _buildTabItem(
-              index: 2,
               icon: Icons.receipt_long_outlined,
               activeIcon: Icons.receipt_long,
               label: 'Reports',
             ),
             _buildTabItem(
-              index: 3,
+              index: 2,
               icon: Icons.person_outline,
               activeIcon: Icons.person,
               label: 'Profile',

@@ -55,7 +55,20 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xfff7f9fb),
-      appBar: const CustomAppBar(title: "Himanesh Medical Center",isBack: false,),
+      appBar: const CustomAppBar(
+        title: "Himanesh Medical Center",
+        isBack: false,
+        actions: [
+          Icon(
+            Icons.shopping_cart_outlined,
+            size: 26,
+            color: Colors.black87,
+          ),
+          SizedBox(
+            width: 10,
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: Column(

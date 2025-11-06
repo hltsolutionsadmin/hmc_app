@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:himanesh_medical_center/components/custom_button.dart';
 import 'package:himanesh_medical_center/components/custom_topbar.dart';
 
 import '../booking/booking_screen.dart';
@@ -109,23 +110,18 @@ class SelectedTestsScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.teal.shade600,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                minimumSize: const Size(double.infinity, 50),
-              ),
+            CustomButton(
+              buttonText: "Proceed to Book",
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => BookingScreen()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const BookingScreen(),
+                  ),
+                );
               },
-              child: Text(
-                "Proceed to Book",
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w600, color: Colors.white),
-              ),
             ),
+            const SizedBox(height: 16),
           ],
         ),
       ),
